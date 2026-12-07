@@ -1,0 +1,13 @@
+# Exclusive ownership of a Cartesian controller. Motion goals use a separate action.
+# Clients send session_id heartbeats and finish explicitly; cancellation waits for stop acknowledgement.
+---
+bool success
+string message
+geometry_msgs/PoseStamped actual
+float64 elapsed
+bool stop_confirmed
+---
+string session_id
+bool ready
+string phase
+geometry_msgs/PoseStamped actual

@@ -1,0 +1,5 @@
+string session_id
+uint64 sequence
+---
+bool accepted
+string message
