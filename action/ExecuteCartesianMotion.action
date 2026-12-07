@@ -5,17 +5,35 @@ uint8 PATH=2
 # Opt-in continuous interpolation through waypoints; only whole-path ends stop.
 # Does not imply collision checking, constant speed, or online path replacement.
 uint8 CONTINUOUS_PATH=3
+# Externally sampled TCP reference; interpolation only, no controller retiming.
+# TCP-only. Include measured start at t=0; all poses use one frame and TF stamp.
+# Start must be within 5 mm / 0.03 rad of fresh feedback. Maximum 10000 samples.
+uint8 TIMED_PATH=4
 uint8 mode 0
 geometry_msgs/PoseStamped target
 # Translation in metres; rotation vector in radians, expressed in header.frame_id.
 # Empty frame uses the MPC reference frame; the TCP frame uses measured TCP axes.
 geometry_msgs/TwistStamped relative
 geometry_msgs/PoseStamped[] waypoints
+# TIMED_PATH only: one finite time in seconds per pose, strictly increasing
+# from zero, at most 3600 seconds. Header stamps remain TF lookup times.
+# speed_scale must be 1.0; change this sequence to change reference speed.
+float64[] time_from_start
 # Fraction of the configured reference velocity/acceleration/jerk limits (0, 1].
 float64 speed_scale 1.0
 float64 position_tolerance 0.005
 float64 orientation_tolerance 0.03
 float64 settle_time 0.2
+# Optional per-request arrival region. A zero axis retains spherical position
+# tolerance. A unit axis IN THE CONTROLLER REFERENCE FRAME selects a cylinder:
+# radial error <= position_tolerance, axial error in [-negative, +positive].
+# This is a completion criterion, not a trajectory/safety/output limit.
+geometry_msgs/Vector3 arrival_axis
+float64 axial_tolerance_negative 0.0
+float64 axial_tolerance_positive 0.0
+# Optional measured-speed completion thresholds: TCP m/s, TCP rad/s, arm rad/s,
+# base m/s, base rad/s. Zero entries use controller defaults. No task inference.
+float64[5] arrival_speed_limits
 # 0: reference duration + settle_time + max(5 s, 25% of reference duration).
 # Positive: strict total wall-time deadline from acceptance, never auto-extended.
 float64 timeout 0.0
