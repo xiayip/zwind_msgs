@@ -6,7 +6,8 @@ uint8 PATH=2
 # Does not imply collision checking, constant speed, or online path replacement.
 uint8 CONTINUOUS_PATH=3
 # Externally sampled TCP reference; interpolation only, no controller retiming.
-# TCP-only. Include measured start at t=0; all poses use one frame and TF stamp.
+# Include measured start at t=0; all poses use one frame and TF stamp.
+# Optional whole-body samples share these times without retiming.
 # Start must be within 5 mm / 0.03 rad of fresh feedback. Maximum 10000 samples.
 uint8 TIMED_PATH=4
 uint8 mode 0
@@ -39,7 +40,8 @@ float64[5] arrival_speed_limits
 float64 timeout 0.0
 
 # Optional whole-body extension: empty preserves TCP-only behavior.
-# POSE: one item; CONTINUOUS_PATH: one per waypoint. PATH/RELATIVE unsupported.
+# POSE: one item; CONTINUOUS_PATH/TIMED_PATH: one per waypoint. PATH/RELATIVE unsupported.
+# TIMED_PATH weighted start components must be within 0.01 m/rad of feedback.
 # Same enabled components / posture names at every waypoint. Base frame must
 # match the MPC fixed reference frame (normally odom). No moving-frame targets.
 zephyr_msgs/WholeBodyReference[] whole_body_references
