@@ -1,0 +1,10 @@
+# Periodic, session-scoped lease between the BT and the feedback supervisor.
+string session_id
+bool stop
+---
+bool healthy
+bool stopping
+string message
+# Terminal handback observed independently of ROS action result transport.
+# Only permits the BT to request verified parking, never a successful cycle.
+bool policy_finished

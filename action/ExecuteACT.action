@@ -1,0 +1,19 @@
+# One operation in a supervised ACT cycle. Only the BT owns motion sequencing.
+# session_id is the enclosing ExecuteTree goal UUID, shared with ActGuard.
+uint8 PREFLIGHT=1
+uint8 PREPARE_GRIPPER=2
+uint8 EXECUTE=3
+uint8 BEFORE_SLEEP=4
+uint8 BEFORE_CLOSE=5
+uint8 END=6
+string session_id
+uint8 operation
+bool allow_open
+---
+# An ordinary failure may still permit verified recovery. Never move on an
+# ambiguous handback, hardware fault or loss of supervision.
+bool blocked
+bool needs_sleep
+string message
+---
+string stage
